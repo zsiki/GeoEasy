@@ -17,7 +17,7 @@ set geoDoc {See:\nhttp://github.com/zsiki/GeoEasy/doc and\nhttps://github.com/zs
 global autoRefresh
 set autoRefresh {1}
 # standard deviations, corrections
-global angleUnits distUnits projRed avgH stdAngle stdDist1 stdDist2 refr stdLevel
+global angleUnits distUnits projRed avgH stdAngle stdDist1 stdDist2 refr refrDist refrConst stdLevel
 # angle units DMS/GON
 set angleUnits {DMS}
 # distance units m/feet
@@ -36,6 +36,10 @@ set stdDist2 {3.0}
 set stdLevel {0.3}
 # refraction korrection 0/1 no/yes
 set refr {0}
+# minimal distance for refraction
+set refrDist {400}
+# refraction constant
+set refrConst {0.14}
 # limit for kollimation and index error
 global maxColl maxIndex
 set maxColl {360}

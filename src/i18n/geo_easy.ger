@@ -637,6 +637,8 @@ set geoEasyMsg(stddist1)	"Standardabweichung der Distanzmessung (konstanter Teil
 set geoEasyMsg(stddist2)	"Standardabweichung der Distanzmessung (distanzabhängiger Teil) \[mm/km\]:"
 set geoEasyMsg(stdlevel)	"Standardabweichung des Nivellements \[mm/km\]:"
 set geoEasyMsg(refr)		"Refraktion und Erdkrümmung berücksichtigen"
+set geoEasyMsg(refrdist)    "Minimal distance for refraction \[m\]:"            ;# TODO
+set geoEasyMsg(refrconst)   "Refraction constant:"                              ;# TODO
 set geoEasyMsg(dec)			"Anzahl Nachkommastellen in den Resultaten"
 #
 #	Farbendialog

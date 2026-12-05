@@ -638,6 +638,8 @@ set geoEasyMsg(stddist1)	"Standard deviation for Odległośćs \[mm\]:"
 set geoEasyMsg(stddist2)	"Standard deviation for Odległośćs \[mm/km\]:"
 set geoEasyMsg(stdlevel)	"Standard deviation for leveling \[mm/km\]:"
 set geoEasyMsg(refr)		"Calculate refraction and Earth curve"
+set geoEasyMsg(refrdist)    "Minimal distance for refraction \[m\]:"    ;# TODO
+set geoEasyMsg(refrconst)   "Refraction constant:"                      ;# TODO
 set geoEasyMsg(dec)			"Decimals in results:"
 #
 # color dialog

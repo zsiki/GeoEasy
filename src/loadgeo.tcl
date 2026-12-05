@@ -172,8 +172,8 @@ proc Sec2Rad {rad} {
 #	@param dm height difference (used only if zenit angle not known), optional
 #	@return reduced distance
 proc GetRedDist {dist {va ""} {dm ""}} {
-	global projRed avgH stdAngle stdDist1 stdDist2 refr
-	global R
+	global projRed avgH stdAngle stdDist1 stdDist2
+    global R
 
 	if {$va != ""} {
 		# slope distance, reduce to horizontal
@@ -1292,7 +1292,7 @@ proc GetDist {pn {flag 0}} {
 proc GetPol {pn {flag 0}} {
 	global geoLoaded
 	global PI PI2
-	global refr
+	global refr refrDist
 	global decimals
 
 	set ret ""
@@ -1352,7 +1352,7 @@ proc GetPol {pn {flag 0}} {
 				if {$stcoo != "" && $dm != ""} {
 					set height [expr {[GetVal {39 139} $stcoo] + $dm}]
 					# refraction
-					if {$refr && $hdist > 400} {
+					if {$refr && $hdist > $refrDist} {
 						set height [expr {$height + [GetRefr $hdist]}]
 					}
 					lappend ret [list $stpn [format "%.${decimals}f" $hdist] $delta \
@@ -1361,7 +1361,7 @@ proc GetPol {pn {flag 0}} {
 					set height [expr {[GetVal {39 139} $stcoo] + $sth + \
 						$hdist / tan($va) - $h}]
 					# refraction
-					if {$refr && $hdist > 400} {
+					if {$refr && $hdist > $refrDist} {
 						set height [expr {$height + [GetRefr $hdist]}]
 					}
 					lappend ret [list $stpn [format "%.${decimals}f" $hdist] $delta \
@@ -1386,8 +1386,9 @@ proc GetPol {pn {flag 0}} {
 #	Return refraction correction
 proc GetRefr {di} {
 	global R
+    global refrConst
 
-	return [expr {0.86 * $di * $di / 2.0 / $R}]
+	return [expr {(1 - $refrConst) * $di * $di / 2.0 / $R}]
 }
 
 #
@@ -1404,7 +1405,7 @@ proc GetRefr {di} {
 proc GetEle {pn {flag 0}} {
 	global geoLoaded
 	global PI PI2
-	global projRed avgH stdAngle stdDist1 stdDist2 refr
+	global projRed avgH stdAngle stdDist1 stdDist2 refr refrDist
 	global decimals
 	set ret ""
 	foreach fn $geoLoaded {
@@ -1479,7 +1480,7 @@ proc GetEle {pn {flag 0}} {
 									if {$dm != ""} {
 										set height [expr { \
 											[GetVal {39 139} $pnrz] - $dm}]
-										if {$refr && $di > 400} {
+										if {$refr && $di > $refrDist} {
 											set height [expr { \
 												$height - [GetRefr $di]}]
 										}
@@ -1490,7 +1491,7 @@ proc GetEle {pn {flag 0}} {
 										set height [expr { \
 											[GetVal {39 139} $pnrz] - \
 											$di / tan($va) - $sth + $h}]
-										if {$refr && $di > 400} {
+										if {$refr && $di > $refrDist} {
 											set height [expr { \
 												$height - [GetRefr $di]}]
 										}
@@ -1554,13 +1555,13 @@ proc GetEle {pn {flag 0}} {
 						if {$di != ""} {
 							if {$dm != ""} {
 								set height [expr {[GetVal {39 139} $pnrz] + $dm}]
-								if {$refr && $di > 400} {
+								if {$refr && $di > $refrDist} {
 									set height [expr {$height + [GetRefr $di]}]
 								}
 							} else {
 								set height [expr { \
 									[GetVal {39 139} $pnrz] + $di / tan($va) + $sth - $h}]
-								if {$refr && $di > 400} {
+								if {$refr && $di > $refrDist} {
 									set height [expr {$height + [GetRefr $di]}]
 								}
 							}
@@ -1940,7 +1941,7 @@ proc GeoSaveParams {{fn "geo_easy.msk"}} {
 # global variables a msk file
 	global geoLang geoCp
 	global autoRefresh
-	global angleUnits distUnits projRed avgH stdAngle stdDist1 stdDist2 refr stdLevel
+	global angleUnits distUnits projRed avgH stdAngle stdDist1 stdDist2 refr refrDist refrConst stdLevel
 	global maxColl maxIndex
 	global cooSep
 	global txtSep multiSep txtFilter header

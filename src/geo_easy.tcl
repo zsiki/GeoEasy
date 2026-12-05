@@ -39,7 +39,7 @@ proc GeoEasy {top} {
 	global home
 
 #	set default geo_easy.msk parameters
-	global projRed avgH stdAngle stdDist1 stdDist2 refr stdLevel
+	global projRed avgH stdAngle stdDist1 stdDist2 refr refrDist refrConst stdLevel
 	global cooSep txtSep decimals multiSep autoRefresh geoLang geoCp browser rtfview
 	global geoMaskColors geoNotUsedColor
 	global geoLineColor geoFinalColor geoApprColor geoStationColor \

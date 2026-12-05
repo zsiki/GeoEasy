@@ -236,8 +236,8 @@ proc GeoProgress {{ms "Please wait"} {t ""}} {
 #
 #	Dialog to set up calculation parameters
 proc GeoCParam {} {
-	global angleUnits distUnits projRed avgH stdAngle stdDist1 stdDist2 refr stdLevel
-	global locangleUnits locdistUnits locprojRed locavgH locstdAngle locstdDist1 locstdDist2 locrefr locstdLevel locdec
+	global angleUnits distUnits projRed avgH stdAngle stdDist1 stdDist2 refr refrDist refrConst stdLevel
+	global locangleUnits locdistUnits locprojRed locavgH locstdAngle locstdDist1 locstdDist2 locrefr locrefrDist locrefrConst locstdLevel locdec
 	global decimals
 	global geoEasyMsg
 	global buttonid
@@ -250,6 +250,8 @@ proc GeoCParam {} {
 	set locstdDist1 $stdDist1
 	set locstdDist2 $stdDist2
 	set locrefr $refr
+    set locrefrDist $refrDist
+    set locrefrConst $refrConst
 	set locstdLevel $stdLevel
 	set locdec $decimals
 
@@ -272,6 +274,8 @@ proc GeoCParam {} {
 	label .param.lstddist2 -text $geoEasyMsg(stddist2)
 	label .param.lstdlevel -text $geoEasyMsg(stdlevel)
 	checkbutton .param.refr -text $geoEasyMsg(refr) -variable locrefr
+    label .param.lrefrdist -text $geoEasyMsg(refrdist)
+    label .param.lrefrconst -text $geoEasyMsg(refrconst)
 	label .param.ldec -text $geoEasyMsg(dec)
 	
     tk_optionMenu .param.angles locangleUnits "DMS" "GON" "DMS1" "DEG"
@@ -282,6 +286,8 @@ proc GeoCParam {} {
 	entry .param.stddist1 -textvariable locstdDist1 -width 10 -justify right
 	entry .param.stddist2 -textvariable locstdDist2 -width 10 -justify right
 	entry .param.stdlevel -textvariable locstdLevel -width 10 -justify right
+    entry .param.refrDist -textvariable locrefrDist -width 10 -justify right
+    entry .param.refrConst -textvariable locrefrConst -width 10 -justify right
 	entry .param.dec -textvariable locdec -width 10 -justify right
 
 	button .param.exit -text $geoEasyMsg(ok) \
@@ -298,7 +304,9 @@ proc GeoCParam {} {
 	grid .param.lstddist2 -row 6 -column 0 -sticky w
 	grid .param.lstdlevel -row 7 -column 0 -sticky w
 	grid .param.refr -row 8 -column 0 -sticky e -columnspan 2
-	grid .param.ldec -row 9 -column 0 -sticky w
+    grid .param.lrefrdist -row 9 -column 0 -sticky w
+    grid .param.lrefrconst -row 10 -column 0 -sticky w
+	grid .param.ldec -row 11 -column 0 -sticky w
 
     grid .param.angles -row 0 -column 1 -sticky w
     grid .param.dists -row 1 -column 1 -sticky w
@@ -308,10 +316,12 @@ proc GeoCParam {} {
 	grid .param.stddist1 -row 5 -column 1 -sticky w
 	grid .param.stddist2 -row 6 -column 1 -sticky w
 	grid .param.stdlevel -row 7 -column 1 -sticky w
-	grid .param.dec -row 9 -column 1 -sticky w
+    grid .param.refrDist -row 9 -column 1 -sticky w
+    grid .param.refrConst -row 10 -column 1 -sticky w
+	grid .param.dec -row 11 -column 1 -sticky w
 	
-	grid .param.exit -row 10 -column 0
-	grid .param.cancel -row 10 -column 1
+	grid .param.exit -row 12 -column 0
+	grid .param.cancel -row 12 -column 1
 
 	tkwait visibility .param
 	CenterWnd .param
@@ -323,10 +333,10 @@ proc GeoCParam {} {
         set distUnits $locdistUnits
 		if {[catch {format %f $locprojRed}] == 0} {
 			set projRed $locprojRed
-		} else {
-			if {[lsearch -exact {"EOV" "SZTEREO" "HENGER"} [string toupper $locprojRed]] != -1} {
-				set projRed [string toupper $locprojRed]
-			}
+		#} else {
+		#	if {[lsearch -exact {"EOV" "SZTEREO" "HENGER"} [string toupper $locprojRed]] != -1} {
+		#		set projRed [string toupper $locprojRed]
+		#	}
 		}
 		if {[catch {format %f $locavgH}] == 0} {
 			set avgH $locavgH 
@@ -347,6 +357,12 @@ proc GeoCParam {} {
 		if {[catch {format %f $locdec}] == 0} {
 			set decimals $locdec
 		}
+        if {[catch {format %f $locrefrDist}] == 0} {
+            set refrDist $locrefrDist
+        }
+        if {[catch {format %f $locrefrConst}] == 0} {
+            set refrConst $locrefrConst
+        }
         RefreshAll
 	}
 }

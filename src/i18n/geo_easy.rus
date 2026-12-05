@@ -637,6 +637,8 @@ set geoEasyMsg(stddist1)	"Стандартное отклонение для р�
 set geoEasyMsg(stddist2)	"Стандартное отклонение для расстояний \[mm/km\]:"
 set geoEasyMsg(stdlevel)	"Стандартное отклонение для высот \[mm/km\]:"
 set geoEasyMsg(refr)		"Рассчитать преломление и кривую Земли"
+set geoEasyMsg(refrdist)    "Minimal distance for refraction \[m\]:"        ;# TODO
+set geoEasyMsg(refrconst)   "Refraction constant:"                          ;# TODO
 set geoEasyMsg(dec)			"Десятичные результаты:"
 #
 # color dialog

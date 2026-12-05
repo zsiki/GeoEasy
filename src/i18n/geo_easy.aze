@@ -638,6 +638,8 @@ set geoEasyMsg(stddist1)	"Məsafələr üçün Orta Kvadratik Meyl \[mm\]:"
 set geoEasyMsg(stddist2)	"Məsafələr üçün Orta Kvadratik Meyl \[mm/km\]:"
 set geoEasyMsg(stdlevel)	"Nivelirləmə üçün Orta Kvadratik Meyl \[mm/km\]:"
 set geoEasyMsg(refr)		"Refraksiyanı və Yerin əyrisini hesabla"
+set geoEasyMsg(refrdist)    "Minimal distance for refraction \[m\]:"    ;# TODO
+set geoEasyMsg(refrconst)   "Refraction constant:"                      ;# TODO
 set geoEasyMsg(dec)			"Nəticədəki onluqlar:"
 #
 # color dialog

@@ -1,9 +1,9 @@
 # supported languages
 global geoLangs
-array set geoLangs {hun hu eng {en us} ger {ge de} rus ru cze cz es {es} pl}
+array set geoLangs {hun {hu} eng {en us} ger {ge de} rus {ru} cze {cz} es {es} pl {pl} aze {aze} krd {krd}}
 # language codes for windows
 global langCodes
-array set langCodes {"040E" hun "0409" eng "0407" ger "0419" rus "0405" cze "040A" es "0415" pl}
+array set langCodes {"040E" hun "0409" eng "0407" ger "0419" rus "0405" cze "040A" es "0415" pl "042c" aze "0492" krd}
 # GUI language change default to hun/eng/ger/... to set GUI language other than OS lang
 global geoLang
 set geoLang {default}
@@ -12,12 +12,12 @@ global geoCp
 # set geoCp {cp-1250}
 # link to help/docs
 global geoDoc
-set geoDoc "See:\nhttp://github.com/zsiki/GeoEasy/doc and\nhttps://github.com/zsiki/GeoEasy/wiki"
+set geoDoc {See:\nhttp://github.com/zsiki/GeoEasy/doc and\nhttps://github.com/zsiki/GeoEasy/wiki}
 # automatic window refresh
 global autoRefresh
 set autoRefresh {1}
 # standard deviations, corrections
-global angleUnits distUnits projRed avgH stdAngle stdDist1 stdDist2 refr stdLevel
+global angleUnits distUnits projRed avgH stdAngle stdDist1 stdDist2 refr refrDist refrConst stdLevel
 # angle units DMS/GON
 set angleUnits {DMS}
 # distance units m/feet
@@ -36,6 +36,10 @@ set stdDist2 {3.0}
 set stdLevel {0.3}
 # refraction korrection 0/1 no/yes
 set refr {0}
+# minimal distance for refraction
+set refrDist {400}
+# refraction constant
+set refrConst {0.14}
 # limit for kollimation and index error
 global maxColl maxIndex
 set maxColl {360}
@@ -104,7 +108,8 @@ set cs2csProg {./cs2cs}
 # dxf output parameters
 #
 global rp dxpn dypn dxz dyz spn sz pon zon slay pnlay zlay p3d pd zdec \
-    pcodelayer bname battr block ptext xzplane useblock addlines
+    pcodelayer bname battr block ptext xzplane useblock addlines \
+    con clay dxc dyc sc
 set p3d {0}
 set pd {0}
 set pon {1}
@@ -124,6 +129,11 @@ set pcodelayer {0}
 set xzplane {0}
 set useblock {0}
 set addlines {0}
+set con {0}
+set clay {CN}
+set dxc {-2.0}
+set dyc {-0.5}
+set sc {1.5}
 # html browser (UNIX)
 global browser
 set browser {}
@@ -247,6 +257,7 @@ set geoMaskWidths(tahimeter_dm) {10 10 10 10 10 10}
 set geoMasks(levelling) {table 20 2 {5 62} {10 120 -10} {9 11 -9}}
 set geoMaskParams(levelling) {"-" "" DST DST}
 set geoMaskWidths(levelling) {10 10 10 10}
+
 #
 #	masks for coordinate lists
 #	similiar to field book masks but only

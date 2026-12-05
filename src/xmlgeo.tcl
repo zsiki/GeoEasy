@@ -366,7 +366,7 @@ proc GamaExport {{fn ""} {pns ""} {fixed ""}} {
 #	@param w1 stddev for leveling
 #	@return list of height difference and standatd deviation
 proc GetHdW {st st_buf tg tg_buf w1} {
-	global projRed avgH stdAngle stdDist1 stdDist2 refr
+	global projRed avgH stdAngle stdDist1 stdDist2 refr refrDist
 	global dirLimit RO
 	global stdLevel
 
@@ -390,7 +390,7 @@ proc GetHdW {st st_buf tg tg_buf w1} {
 			set sd [expr {$d / sin($z)}]
 			set dm [expr {$d / tan($z) + $ih - $th}]
 		}
-		if {$d > 400 && $refr} {
+		if {$d > $refrDist && $refr} {
 			set dm [expr {$dm + [GetRefr $d]}]	;# refraction
 		}
 		# standard deviation
@@ -625,7 +625,7 @@ proc Gama1dXmlOut {fn pns fixed {flag 0}} {
 #	@flag do not show messages if 1 
 proc Gama2dXmlOut {fn pns fixed {flag 0}} {
 	global tcl_platform
-	global projRed avgH refr
+	global projRed avgH refr refrDist
 	global geoLoaded
 	global geoEasyMsg
 	global PI PI2
@@ -1082,7 +1082,7 @@ proc Gama2dXmlOut {fn pns fixed {flag 0}} {
 #	@param flag do not display messages if 1
 proc Gama3dXmlOut {fn pns fixed {flag 0}} {
 	global tcl_platform
-	global projRed avgH refr
+	global projRed avgH refr refrDist
 	global geoLoaded
 	global geoEasyMsg
 	global PI PI2

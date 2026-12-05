@@ -638,6 +638,8 @@ set geoEasyMsg(stddist1)	"Desviaci\u00F3n est\u00E1ndar para las distancias \[mm
 set geoEasyMsg(stddist2)	"Desviaci\u00F3n est\u00E1ndar para las distancias \[mm/km\]:"
 set geoEasyMsg(stdlevel)	"Desviaci\u00F3n est\u00E1ndar para la nivelaci\u00F3n \[mm/km\]:"
 set geoEasyMsg(refr)		"Calcular la refracci\u00F3n y la curva de la Tierra"
+set geoEasyMsg(refrdist)    "Minimal distance for refraction \[m\]:"        ;# TODO
+set geoEasyMsg(refrconst)   "Refraction constant:"                          ;# TODO
 set geoEasyMsg(dec)			"Decimales en los resultados:"
 #
 # color dialog

@@ -641,6 +641,8 @@ set geoEasyMsg(stddist1)	"Táv. középhiba \[mm\]:"
 set geoEasyMsg(stddist2)	"Táv. középhiba \[mm/km\]:"
 set geoEasyMsg(stdlevel)	"Szintezési középhiba \[mm/km\]:"
 set geoEasyMsg(refr)		"Refrakció és földgörbület figyelembevétele"
+set geoEasyMsg(refrdist)    "Min. távolság refrakció számításhoz \[m\]:"
+set geoEasyMsg(refrconst)   "Refrakciós állandó:"
 set geoEasyMsg(dec)		"Tizedesek száma az eredményekben:"
 #
 # szinek dialog

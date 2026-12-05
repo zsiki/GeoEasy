@@ -966,7 +966,7 @@ proc CalcTrigLine {stlist {node 0}} {
 #	@param tg_buf target record in geo data set
 #	@return list of height difference and distance
 proc GetHd {st st_buf tg tg_buf} {
-	global projRed avgH stdAngle stdDist1 stdDist2 refr
+	global projRed avgH stdAngle stdDist1 stdDist2 refr refrDist
 
 	if {[info exists st_buf] == 0 || [info exists tg_buf] == 0} {
 		return ""
@@ -1000,12 +1000,12 @@ proc GetHd {st st_buf tg tg_buf} {
 	}
 	if {$dm != ""} {
 		set hd $dm
-		if {$refr && $d > 400} {
+		if {$refr && $d > $refrDist} {
 			set hd [expr {$hd + [GetRefr $d]}]
 		}
 	} else {
 		set hd [expr {$d / tan($z) + $st_h - $tg_h}]
-		if {$refr && $d > 400} {
+		if {$refr && $d > $refrDist} {
 			set hd [expr {$hd + [GetRefr $d]}]
 		}
 	}

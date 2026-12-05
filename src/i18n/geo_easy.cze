@@ -638,6 +638,8 @@ set geoEasyMsg(stddist1)	"Směrodatná odchylka vzdálenosti \[mm\]:"
 set geoEasyMsg(stddist2)	"Směrodatná odchylka vzdálenosti \[mm/km\]:"
 set geoEasyMsg(stdlevel)	"Směrodatná odchylka převýení \[mm/km\]:"
 set geoEasyMsg(refr)		"Výpočet refrakce a zakřivení země"
+set geoEasyMsg(refrdist)    "Minimal distance for refraction \[m\]:"    ;# TODO
+set geoEasyMsg(refrconst)   "Refraction constant:"                      ;# TODO
 set geoEasyMsg(dec)			"Počet desetinných míst ve výsledcích:"
 #
 # Barva dialogu
